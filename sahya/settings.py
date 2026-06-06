@@ -23,9 +23,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-^u6^-tv)k3o-@+ct(&eenml3!4j+yk#kysa3u1m$2z2a46r(gz'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['https://devagiriapp.onrender.com','127.0.0.1','localhost']
+ALLOWED_HOSTS = ['devagiriapp.onrender.com','127.0.0.1','localhost']
+CSRF_TRUSTED_ORIGINS = [
+    "https://devagiriapp.onrender.com",
+]
 
 
 # Application definition
