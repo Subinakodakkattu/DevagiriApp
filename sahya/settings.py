@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-^u6^-tv)k3o-@+ct(&eenml3!4j+yk#kysa3u1m$2z2a46r(gz
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['https://devagiriapp.onrender.com','127.0.0.1','localhost']
 
 
 # Application definition
