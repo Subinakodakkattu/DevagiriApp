@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CMI Devagiri School Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .welcome-card{
+            width:100%;
+            max-width:850px;
+            background: rgba(255,255,255,0.95);
+            border-radius:25px;
+            padding: clamp(20px, 5vw, 50px);
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .school-name{
+            font-weight:900;
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg,#ff6a00,#ee0979);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline{
+            color:#6c757d;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .btn-custom{
+            border-radius:50px;
+            font-weight:600;
+            padding:12px;
+            transition:0.3s;
+        }
+
+        .btn-custom:hover{
+            transform: translateY(-3px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-signup{
+            background: linear-gradient(135deg,#00c6ff,#0072ff);
+            color:white;
+            border:none;
+        }
+
+        .btn-signin{
+            background: linear-gradient(135deg,#ff512f,#dd2476);
+            color:white;
+            border:none;
+        }
+
+        .quote{
+            font-style:italic;
+            color:#6c757d;
+            font-size:0.95rem;
+        }
+
+        .alert{
+            border-radius:12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="welcome-card text-center">
+
+    <!-- TITLE -->
+    <div class="mb-4">
+        <h1 class="school-name">🎓 CMI DEVAGIRI</h1>
+
+        <p class="tagline">
+            Excellence in Education • Character Formation • Future Leadership
+        </p>
+    </div>
+
+    <!-- SAFE MESSAGES BLOCK (NO ERROR) -->
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- CONTENT -->
+    <h4 class="fw-bold mb-2">
+        Welcome to Student Management Portal
+    </h4>
+
+    <p class="text-muted mb-4">
+        Manage student records securely and efficiently.
+    </p>
+
+    <!-- BUTTONS -->
+    <div class="row g-3">
+
+        <div class="col-12 col-md-6">
+            <a href="{% url 'signup' %}" class="btn btn-signup btn-custom w-100">
+                📝 Sign Up
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <a href="{% url 'signin' %}" class="btn btn-signin btn-custom w-100">
+                🔐 Sign In
+            </a>
+        </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <!-- QUOTE -->
+    <p class="quote">
+        "Education is the passport to the future, for tomorrow belongs to those who prepare for it today."
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

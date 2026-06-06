@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sign Up</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .signup-card{
+            width:100%;
+            max-width:500px;
+            background: rgba(255,255,255,0.95);
+            border-radius:20px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+            overflow:hidden;
+        }
+
+        .card-header{
+            background: linear-gradient(135deg,#ff6a00,#ee0979);
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-weight:700;
+            font-size:1.3rem;
+        }
+
+        .form-control{
+            border-radius:12px;
+            padding:10px;
+        }
+
+        .form-control:focus{
+            border-color:#ee0979;
+            box-shadow:0 0 10px rgba(238,9,121,0.3);
+        }
+
+        .btn-signup{
+            background: linear-gradient(135deg,#00c6ff,#0072ff);
+            border:none;
+            color:white;
+            font-weight:600;
+            border-radius:12px;
+            padding:10px;
+            width:100%;
+        }
+
+        .btn-signup:hover{
+            opacity:0.9;
+        }
+
+        .alert{
+            border-radius:12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <!-- HEADER -->
+    <div class="card-header">
+        📝 User Sign Up
+    </div>
+
+    <div class="p-4">
+
+        <!-- FORM -->
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Django form -->
+            <div class="mb-3">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn btn-signup">
+                🚀 Create Account
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

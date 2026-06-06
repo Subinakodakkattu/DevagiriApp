@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Student Form</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            display:flex;
+            flex-direction:column;
+        }
+
+        /* Header */
+        header{
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        header h3{
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight:700;
+            letter-spacing:1px;
+        }
+
+        /* Card styling */
+        .form-card{
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .card-header{
+            background: linear-gradient(135deg,#ff6a00,#ee0979);
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-weight:700;
+            font-size:1.3rem;
+        }
+
+        /* Inputs */
+        .form-control{
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .form-control:focus{
+            border-color:#ee0979;
+            box-shadow:0 0 10px rgba(238,9,121,0.3);
+        }
+
+        /* Buttons */
+        .btn-submit{
+            background: linear-gradient(135deg,#00c6ff,#0072ff);
+            border:none;
+            color:white;
+            font-weight:600;
+            border-radius:12px;
+            padding:10px;
+        }
+
+        .btn-submit:hover{
+            opacity:0.9;
+        }
+
+        .btn-cancel{
+            background: linear-gradient(135deg,#ff512f,#dd2476);
+            border:none;
+            color:white;
+            font-weight:600;
+            border-radius:12px;
+            padding:10px;
+        }
+
+        /* Card spacing */
+        .container{
+            flex:1;
+        }
+
+        /* Mobile spacing */
+        @media (max-width: 576px){
+            .card-header{
+                font-size:1.1rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="text-white text-center p-3">
+    <h3 class="m-0">🎓 Student Management System</h3>
+</header>
+
+<!-- Form -->
+<div class="container d-flex align-items-center justify-content-center my-4">
+
+    <div class="col-lg-6 col-md-8 col-12">
+
+        <div class="card form-card shadow-lg">
+
+            <div class="card-header">
+                ➕ Add New Student
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Age</label>
+                        <input type="number" name="age" class="form-control" placeholder="Enter Age" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Batch</label>
+                        <input type="text" name="batch" class="form-control" placeholder="Enter Batch" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Place</label>
+                        <input type="text" name="place" class="form-control" placeholder="Enter Place" required>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-grid gap-2 mt-4">
+
+                        <button type="submit" class="btn btn-submit">
+                            🚀 Submit
+                        </button>
+
+                        <a href="#" class="btn btn-cancel text-center">
+                            ❌ Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="text-white text-center p-3">
+    <small>🌈 Made with Bootstrap • Student App 2026</small>
+</footer>
+
+</body>
+</html>

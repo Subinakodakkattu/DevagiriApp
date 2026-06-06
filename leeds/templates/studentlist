@@ -1,0 +1,227 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Leaders Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar{
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .main-box{
+            background:rgba(255,255,255,0.97);
+            border-radius:25px;
+            padding:40px;
+        }
+
+        .hero-title{
+            font-size:3rem;
+            font-weight:700;
+            color:#0d6efd;
+        }
+
+        .student-card{
+            border:none;
+            border-radius:20px;
+            transition:all .4s ease;
+            overflow:hidden;
+        }
+
+        .student-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 15px 30px rgba(0,0,0,.2);
+        }
+
+        .student-img{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #0d6efd;
+        }
+
+        .student-name{
+            color:#0d6efd;
+            font-weight:700;
+        }
+
+        .info-box{
+            background:#f8f9fa;
+            border-radius:12px;
+            padding:10px;
+            margin-bottom:10px;
+        }
+
+        .add-btn{
+            border-radius:50px;
+            padding:10px 25px;
+            font-weight:600;
+        }
+
+        footer{
+            margin-top:40px;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="#">
+            🚀 Future Leaders Academy
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+
+            <a href="{% url 'dashboard' %}"
+               class="btn btn-primary">
+                📊 Dashboard
+            </a>
+
+            <a href="{% url 'saddok' %}"
+               class="btn btn-success">
+                ➕ Add Student
+            </a>
+
+            <span class="badge bg-warning text-dark fs-6">
+                👨‍🎓 Total Students : {{data|length}}
+            </span>
+
+        </div>
+
+    </div>
+</nav>
+
+<!-- Main Content -->
+
+<div class="container my-5">
+
+    <div class="main-box shadow-lg">
+
+        <!-- Hero Section -->
+
+        <div class="text-center mb-5">
+
+            <h1 class="hero-title">
+                🌟 Future Leaders Hub
+            </h1>
+
+            <p class="lead text-secondary">
+                Where Dreams Begin and Success Follows
+            </p>
+
+            <p class="text-muted">
+                Celebrating Talent • Encouraging Growth • Creating Excellence
+            </p>
+
+        </div>
+
+        <!-- Students -->
+
+        <div class="row">
+
+            {% for i in data %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card student-card shadow">
+
+                    <div class="card-body text-center">
+
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                             class="student-img mb-3"
+                             alt="Student">
+
+                        <h4 class="student-name">
+                            {{i.name}}
+                        </h4>
+
+                        <span class="badge bg-success mb-2">
+                            🌟 Rising Star
+                        </span>
+
+                        <p class="text-muted">
+                            ✨ Learning Today, Leading Tomorrow
+                        </p>
+
+                        <div class="info-box">
+                            🎂 <strong>Age:</strong> {{i.age}}
+                        </div>
+
+                        <div class="info-box">
+                            📚 <strong>Batch:</strong> {{i.batch}}
+                        </div>
+
+                        <div class="info-box">
+                            📍 <strong>Place:</strong> {{i.place}}
+                        </div>
+
+                        <div class="mt-4">
+
+                            <a href="{% url 'sedit' i.id %}"
+                               class="btn btn-warning">
+                                ✏ Edit
+                            </a>
+
+                            <a href="{% url 'stdelete' i.id %}"
+                               class="btn btn-danger">
+                                🗑 Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <h3 class="text-white">
+                    No Students Found
+                </h3>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer class="bg-dark text-white text-center p-4">
+
+    <h5>
+        🌟 Nurturing Talent, Building Tomorrow
+    </h5>
+
+    <small>
+        Every Child is a Different Kind of Genius ✨
+    </small>
+
+</footer>
+
+</body>
+</html>
+```
